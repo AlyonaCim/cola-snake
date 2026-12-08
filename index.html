@@ -3,60 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Cola Snake · Intexsys</title>
+<title>Cola Express · Intexsys</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#10375e;--navy2:#0a2742;--green:#71b247;--gray:#7f93a8;--red:#e3262f}
+:root{--navy:#10375e;--green:#71b247;--gray:#7f93a8;--red:#c8102e;--wine:#6d0a18;--gold:#ffd34d}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:"Open Sans",Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1b4d7e 0%,var(--navy) 45%,var(--navy2) 100%);min-height:100vh;overflow-x:hidden}
+body{font-family:"Open Sans",Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#d61f36 0%,#a10f24 45%,#5c0814 100%);min-height:100vh;overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header{position:relative;z-index:1;text-align:center;padding:14px 12px 4px}
+header{position:relative;z-index:1;text-align:center;padding:0 12px 4px}
+.candy{position:relative;z-index:1;height:12px;background:repeating-linear-gradient(-45deg,#fff 0 14px,var(--red) 14px 28px);margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:42px;letter-spacing:3px;margin:0;line-height:1}
-h1 span{color:var(--red)}
+h1 span{color:var(--gold)}
 .layout{position:relative;z-index:1;display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:8px 12px 24px;flex-wrap:wrap}
 .col{display:flex;flex-direction:column;align-items:center;gap:8px;--W:min(92vw,max(280px,calc(100vh - 190px)),520px)}
 .hud{display:flex;gap:8px;width:var(--W)}
-.stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 4px;text-align:center;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-size:15px;color:#c7d3df;display:flex;flex-direction:column;justify-content:center;min-height:58px}
+.stat{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px 4px;text-align:center;font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:1.5px;font-size:15px;color:#ffe3e6;display:flex;flex-direction:column;justify-content:center;min-height:58px}
 .stat b{font-weight:400;font-size:28px;color:#fff;line-height:1.05}
 .stage{position:relative;width:var(--W);aspect-ratio:1}
-#game{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(10,39,66,.78);border-radius:16px;gap:10px;z-index:3}
+#game{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;touch-action:none;box-shadow:0 0 0 6px #fff,0 0 0 10px var(--green),0 10px 30px rgba(0,0,0,.35)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(92,8,20,.86);border-radius:16px;gap:10px;z-index:3}
 .overlay[hidden]{display:none}
 .overlay h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:44px;letter-spacing:2px;margin:0;line-height:1}
-.overlay h2 .r{color:var(--red)}
+.overlay h2 .r{color:var(--gold)}
 .overlay p{margin:0;font-size:15px;line-height:1.45;max-width:340px}
 .tag{font-family:"Bebas Neue",Impact,sans-serif;letter-spacing:3px;font-size:16px;background:var(--green);padding:3px 12px;border-radius:20px}
-.big{font-family:"Bebas Neue",Impact,sans-serif;font-size:72px;line-height:1;color:var(--red)}
+.big{font-family:"Bebas Neue",Impact,sans-serif;font-size:72px;line-height:1;color:var(--gold)}
 .overlay input{font:inherit;font-size:17px;padding:11px 14px;border-radius:10px;border:2px solid var(--gray);width:min(260px,100%);text-align:center;outline:none;color:var(--navy)}
 .overlay input:focus{border-color:var(--green)}
 .btn{font-family:"Bebas Neue",Impact,sans-serif;font-size:24px;letter-spacing:2px;padding:10px 28px;border:0;border-radius:12px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 0 #4f8a2c}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #4f8a2c}
 .link{background:none;border:0;color:#c7d3df;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
 .err{color:#ffb4a3;font-size:13px;min-height:18px}
-.hint{font-size:12px;color:#a9b8c7}
+.hint{font-size:12px;color:#ffd7dc}
 .pad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;margin-top:4px}
 .pad button{border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:24px;touch-action:manipulation}
 .pad button:active{background:rgba(113,178,71,.5)}
 .pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .rt{grid-column:3;grid-row:2}
 @media (pointer:coarse){.pad{display:grid}}
-.board{width:300px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px}
-.board h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:2px;margin:0 0 8px;color:var(--green)}
+.board{width:300px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px}
+.board h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:2px;margin:0 0 8px;color:var(--gold)}
 .board ol{list-style:none;margin:0;padding:0}
 .board li{display:flex;align-items:center;gap:10px;padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
-.board .rk{width:28px;text-align:center;font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;color:#c7d3df}
+.board .rk{width:28px;text-align:center;font-family:"Bebas Neue",Impact,sans-serif;font-size:20px;color:#ffe3e6}
 .board .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.board .cn{font-size:12px;color:#a9b8c7}
+.board .cn{font-size:12px;color:#ffd7dc}
 .board .sc{font-family:"Bebas Neue",Impact,sans-serif;font-size:22px;letter-spacing:1px}
-.board li.me{background:rgba(113,178,71,.25);border-radius:8px}
-.board li.gap{justify-content:center;color:var(--gray);border:0;padding:2px}
-.note{font-size:12px;color:#a9b8c7;margin:10px 0 0}
+.board li.me{background:rgba(113,178,71,.4);border-radius:8px}
+.board li.gap{justify-content:center;color:#ffd7dc;border:0;padding:2px}
+.note{font-size:12px;color:#ffd7dc;margin:10px 0 0}
 @media (max-width:760px){.board{width:min(92vw,520px)}h1{font-size:34px}}
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
-<header><h1>COLA <span>SNAKE</span></h1></header>
+<div class="candy"></div>
+<header><h1>COLA <span>EXPRESS</span></h1></header>
 <main class="layout">
   <section class="col">
     <div class="hud">
@@ -69,21 +71,21 @@ h1 span{color:var(--red)}
       <div class="overlay" id="helloOv">
         <div class="tag">DECEMBER AT INTEXSYS</div>
         <h2>HAPPY <span class="r">COLA</span> DAY!</h2>
-        <p>Today is all about fizzy bubbles. Grab a cold one in the office kitchen!</p>
-        <p>Not in the office? No problem: our snake is thirsty too. Help it collect as many cola cans as it can.</p>
+        <p>Grab an ice-cold Coke in the office kitchen!</p>
+        <p>Not in the office? Santa's Cola Express needs a driver. Collect the cans, grow your train and bring the fizz home for Christmas.</p>
         <button class="btn" id="helloBtn">LET'S GO</button>
       </div>
       <div class="overlay" id="startOv" hidden>
-        <h2>COLA <span class="r">SNAKE</span></h2>
-        <p>Steer the snake to the cola cans. Every can makes it longer and faster.</p>
-        <p>A <b>golden can</b> is worth extra points, but it doesn't stay long. Don't hit the walls or your own tail!</p>
+        <h2>COLA <span class="r">EXPRESS</span></h2>
+        <p>Drive the train to the cola cans. Every can adds a wagon and makes the train a little faster.</p>
+        <p>Catch <b>Santa's present</b> for +50 points, but hurry: it disappears quickly. Don't crash into the edges or your own wagons!</p>
         <input id="nameIn" maxlength="30" placeholder="Your name" autocomplete="name">
         <div class="err" id="nameErr"></div>
         <button class="btn" id="playBtn">LET'S PLAY</button>
         <div class="hint">Arrow keys or WASD &nbsp;·&nbsp; on a phone: swipe or use the buttons</div>
       </div>
       <div class="overlay" id="overOv" hidden>
-        <h2>GAME OVER!</h2>
+        <h2>END OF THE LINE!</h2>
         <div class="big" id="finalScore">0</div>
         <p id="finalCans"></p>
         <p id="saveMsg" class="hint"></p>
@@ -110,7 +112,7 @@ h1 span{color:var(--red)}
 const LEADERBOARD_URL = "https://script.google.com/macros/s/AKfycbzDtYphXNEHCei0A5U2a2DYjHw8fPGSce7mnZN1w_ukbFdSO7-XEnKwlEIkZB0NVolbwg/exec";
 const GAME = "cola";
 // ======================
-const N = 20, CS = 24, S = N*CS;
+const N = 18, CS = 28, S = N*CS;
 const START_MS = 140, MIN_MS = 65, STEP_MS = 4;
 const CAN_PTS = 10, GOLD_PTS = 50, GOLD_EVERY = 5, GOLD_LIFE = 6000;
 const DIRS = {up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -138,8 +140,8 @@ function freeCell(){
   return null;
 }
 function newGame(){
-  snake = [{x:7,y:10},{x:6,y:10},{x:5,y:10}]; dir = "right"; queue = []; grow = 0;
-  score = 0; cans = 0; tickMs = START_MS; acc = 0; gold = null; parts = []; pops = [];
+  snake = [{x:6,y:9},{x:5,y:9},{x:4,y:9}]; dir = "right"; queue = []; grow = 0;
+  score = 0; cans = 0; tickMs = START_MS; acc = 0; gold = null; parts = []; pops = []; smoke = []; facing = 1;
   can = freeCell(); startedAt = performance.now();
   setText("score", 0); setText("cans", 0);
   state = "play";
@@ -160,7 +162,7 @@ function tick(now){
   snake.unshift({x:nx,y:ny});
   if(grow > 0) grow--; else snake.pop();
   if(can && nx===can.x && ny===can.y){
-    cans++; score += CAN_PTS; grow += 1; burst(nx, ny, ["#e3262f","#fff","#c9d4df"], 14);
+    cans++; score += CAN_PTS; grow += 1; burst(nx, ny, ["#e3132b","#fff","#ffd34d"], 14);
     pops.push({x:nx, y:ny, t:"+"+CAN_PTS, life:1});
     tickMs = Math.max(MIN_MS, START_MS - cans*STEP_MS);
     can = freeCell();
@@ -168,7 +170,7 @@ function tick(now){
     setText("score", score); setText("cans", cans);
   }
   if(gold && nx===gold.x && ny===gold.y){
-    score += GOLD_PTS; grow += 2; burst(nx, ny, ["#ffd34d","#fff","#f2b705"], 30);
+    score += GOLD_PTS; grow += 2; burst(nx, ny, ["#ffd34d","#1f8a3c","#c8102e","#fff"], 34);
     pops.push({x:nx, y:ny, t:"+"+GOLD_PTS, life:1.3}); gold = null; setText("score", score);
   }
 }
@@ -187,59 +189,111 @@ function loop(now){
   for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vx*=.96; p.vy*=.96; p.life-=dt/700; }
   parts = parts.filter(p=>p.life>0);
   for(const p of pops){ p.life-=dt/900; }
+  for(const p of smoke){ p.y-=0.35; p.x-=0.15*facing; p.r+=0.06; p.life-=dt/1100; }
+  smoke = smoke.filter(p=>p.life>0);
   pops = pops.filter(p=>p.life>0);
   draw(now);
 }
 
 // ---------- drawing ----------
 function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-function drawCan(cx, cy, golden, scale){
-  const w = 14*scale, h = 20*scale, x = cx-w/2, y = cy-h/2;
+function drawCan(cx, cy, sc){
+  const w = 13*sc, h = 19*sc, x = cx-w/2, y = cy-h/2;
+  ctx.fillStyle = "rgba(60,20,20,.18)"; ctx.beginPath(); ctx.ellipse(cx, y+h+1, w*.6, 2.2*sc, 0, 0, Math.PI*2); ctx.fill();
   const g = ctx.createLinearGradient(x,0,x+w,0);
-  if(golden){ g.addColorStop(0,"#b8860b"); g.addColorStop(.45,"#ffe680"); g.addColorStop(1,"#c99700"); }
-  else { g.addColorStop(0,"#a50f19"); g.addColorStop(.45,"#ff4a52"); g.addColorStop(1,"#b3121c"); }
-  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(cx, y+h+1.5, w*.55, 2.5, 0, 0, Math.PI*2); ctx.fill();
-  rr(x, y+2, w, h-4, 3); ctx.fillStyle = g; ctx.fill();
-  ctx.fillStyle = "#dfe6ee"; rr(x+1, y, w-2, 3.5, 1.5); ctx.fill(); rr(x+1, y+h-3.5, w-2, 3.5, 1.5); ctx.fill();
-  ctx.fillStyle = golden ? "#fff7cc" : "#ffffff";
-  ctx.fillRect(x, cy-0.5, w, 2.6*scale);
-  ctx.globalAlpha = .75; ctx.beginPath(); ctx.arc(cx+2*scale, cy-4.5*scale, 1.4*scale, 0, Math.PI*2); ctx.arc(cx-1.5*scale, cy-7*scale, 1*scale, 0, Math.PI*2); ctx.arc(cx+1*scale, cy+5*scale, 1.1*scale, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
-  ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(x+2.5, y+5, 1.6, h-10);
+  g.addColorStop(0,"#7d0a14"); g.addColorStop(.3,"#e3132b"); g.addColorStop(.5,"#ff5a66"); g.addColorStop(.72,"#d10f25"); g.addColorStop(1,"#6e0911");
+  rr(x, y+2*sc, w, h-3.5*sc, 2.5*sc); ctx.fillStyle = g; ctx.fill();
+  const m = ctx.createLinearGradient(x,0,x+w,0); m.addColorStop(0,"#8d97a3"); m.addColorStop(.45,"#f4f7fa"); m.addColorStop(1,"#8d97a3");
+  ctx.fillStyle = m; ctx.beginPath(); ctx.ellipse(cx, y+2.2*sc, w/2-.6, 2.2*sc, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#6b7480"; ctx.beginPath(); ctx.ellipse(cx+1.5*sc, y+2*sc, 2*sc, 1*sc, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = m; rr(x+.8, y+h-2.6*sc, w-1.6, 2.4*sc, 1.2*sc); ctx.fill();
+  ctx.save(); ctx.translate(cx, cy+1*sc); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle = "#fff"; ctx.font = `${6.2*sc}px 'Bebas Neue', Impact, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("COLA", 0, 0.5*sc); ctx.restore();
+  ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fillRect(x+2.2*sc, y+4.5*sc, 1.3*sc, h-9*sc);
+  ctx.fillStyle = "rgba(255,255,255,.8)";
+  for(const [dx,dy,r] of [[3.8,4,0.9],[-3.6,1.5,0.7],[2.6,7.5,0.8]]){ ctx.beginPath(); ctx.arc(cx+dx*sc, cy+dy*sc, r*sc, 0, Math.PI*2); ctx.fill(); }
+}
+function drawGift(cx, cy, sc){
+  const s = 18*sc, x = cx-s/2, y = cy-s/2+2*sc;
+  ctx.fillStyle = "rgba(60,20,20,.2)"; ctx.beginPath(); ctx.ellipse(cx, y+s+1, s*.55, 2.5, 0, 0, Math.PI*2); ctx.fill();
+  rr(x, y, s, s, 2.5*sc); ctx.fillStyle = "#1f8a3c"; ctx.fill();
+  ctx.fillStyle = "#ffd34d"; ctx.fillRect(cx-2*sc, y, 4*sc, s); ctx.fillRect(x, y+s*.38, s, 3.6*sc);
+  ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 2.6*sc;
+  ctx.beginPath(); ctx.ellipse(cx-4*sc, y-2.5*sc, 4*sc, 2.6*sc, -0.5, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx+4*sc, y-2.5*sc, 4*sc, 2.6*sc, 0.5, 0, Math.PI*2); ctx.stroke();
+}
+let facing = 1, smoke = [], lastPuff = 0;
+function drawLoco(cx, cy, f){
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(f, 1);
+  ctx.fillStyle = "rgba(60,20,20,.22)"; ctx.beginPath(); ctx.ellipse(0, 12.5, 13, 2.6, 0, 0, Math.PI*2); ctx.fill();
+  // cab
+  rr(-13, -9, 10, 19, 2); ctx.fillStyle = "#a50d22"; ctx.fill();
+  rr(-14.5, -11, 13, 3.4, 1.5); ctx.fillStyle = "#1c1c1c"; ctx.fill();
+  rr(-11, -6, 6, 6, 1.5); ctx.fillStyle = "#ffe9b0"; ctx.fill();
+  // Santa in the window
+  ctx.fillStyle = "#f5c9a8"; ctx.beginPath(); ctx.arc(-8, -2.2, 2.1, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-8, -0.2, 2.2, 0, Math.PI); ctx.fill();
+  ctx.fillStyle = "#e3132b"; ctx.beginPath(); ctx.moveTo(-10.4,-3.8); ctx.lineTo(-5.6,-3.8); ctx.lineTo(-9.5,-8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.fillRect(-10.6,-4.4,5.2,1.3); ctx.beginPath(); ctx.arc(-9.6,-8,1.1,0,Math.PI*2); ctx.fill();
+  // boiler
+  const g = ctx.createLinearGradient(0,-4,0,10); g.addColorStop(0,"#ff4a5a"); g.addColorStop(.5,"#d10f25"); g.addColorStop(1,"#8a0a19");
+  rr(-4, -3, 16, 12, 5); ctx.fillStyle = g; ctx.fill();
+  ctx.fillStyle = "#ffd34d"; ctx.fillRect(1, -3, 1.6, 12); ctx.fillRect(7, -3, 1.6, 12);
+  // chimney
+  ctx.fillStyle = "#1c1c1c"; ctx.fillRect(5, -10, 4, 7); rr(3.6, -12, 6.8, 3, 1.2); ctx.fill();
+  // headlight + cowcatcher
+  ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(12.5, 1, 2.2, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#ffd34d"; ctx.beginPath(); ctx.moveTo(11,7); ctx.lineTo(15.5,11); ctx.lineTo(11,11); ctx.closePath(); ctx.fill();
+  // wheels
+  for(const wx of [-9, -1, 7]){ ctx.fillStyle = "#1c1c1c"; ctx.beginPath(); ctx.arc(wx, 10, 3.4, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#ffd34d"; ctx.beginPath(); ctx.arc(wx, 10, 1.2, 0, Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function drawWagon(cx, cy, i){
+  ctx.fillStyle = "rgba(60,20,20,.2)"; ctx.beginPath(); ctx.ellipse(cx, cy+12.5, 12, 2.4, 0, 0, Math.PI*2); ctx.fill();
+  drawCan(cx, cy-3, 0.95);
+  rr(cx-12, cy+2, 24, 7.5, 2); ctx.fillStyle = i%2 ? "#1f8a3c" : "#176b2e"; ctx.fill();
+  ctx.fillStyle = "#ffd34d"; ctx.fillRect(cx-12, cy+4.6, 24, 1.4);
+  for(const wx of [-6, 6]){ ctx.fillStyle = "#1c1c1c"; ctx.beginPath(); ctx.arc(cx+wx, cy+10.2, 2.9, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#ffd34d"; ctx.beginPath(); ctx.arc(cx+wx, cy+10.2, 1, 0, Math.PI*2); ctx.fill(); }
 }
 function draw(now){
   ctx.setTransform(K,0,0,K,0,0);
-  rr(0,0,S,S,16); ctx.fillStyle = "#0c2c4b"; ctx.fill();
+  rr(0,0,S,S,16); ctx.fillStyle = "#f4f8fb"; ctx.fill();
   ctx.save(); rr(0,0,S,S,16); ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,.035)";
+  ctx.fillStyle = "#e6eef5";
   for(let y=0;y<N;y++) for(let x=(y%2);x<N;x+=2) ctx.fillRect(x*CS, y*CS, CS, CS);
-  if(can){ const b = Math.sin(now/220)*1.2; drawCan((can.x+.5)*CS, (can.y+.5)*CS+b, false, 1); }
+  ctx.fillStyle = "rgba(160,190,215,.55)";
+  for(let i=0;i<40;i++){ const x = (i*97)%S, y = (i*61+17)%S; ctx.beginPath(); ctx.arc(x, y, 1.3, 0, Math.PI*2); ctx.fill(); }
+  // couplings between wagons
+  ctx.strokeStyle = "#3a2a2a"; ctx.lineWidth = 2.2;
+  for(let i=0;i<snake.length-1;i++){ const a = snake[i], b = snake[i+1];
+    if(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)!==1) continue;
+    ctx.beginPath(); ctx.moveTo((a.x+.5)*CS, (a.y+.5)*CS+7); ctx.lineTo((b.x+.5)*CS, (b.y+.5)*CS+7); ctx.stroke(); }
+  if(can){ const b = Math.sin(now/220)*1.2; drawCan((can.x+.5)*CS, (can.y+.5)*CS+b, 1.05); }
   if(gold){
     const left = Math.max(0, (gold.until-now)/GOLD_LIFE), gx = (gold.x+.5)*CS, gy = (gold.y+.5)*CS;
-    ctx.strokeStyle = "rgba(255,211,77,.8)"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(gx, gy, 15, -Math.PI/2, -Math.PI/2 + Math.PI*2*left); ctx.stroke();
-    drawCan(gx, gy, true, 1 + Math.sin(now/120)*.06);
+    ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(gx, gy, 16, -Math.PI/2, -Math.PI/2 + Math.PI*2*left); ctx.stroke();
+    drawGift(gx, gy, 1 + Math.sin(now/120)*.06);
   }
-  // snake body
-  for(let i=snake.length-1;i>=0;i--){
-    const s = snake[i], t = i/Math.max(1,snake.length-1);
-    const pad = i===0 ? 1 : 2 + t*2;
-    ctx.fillStyle = i===0 ? "#7cc451" : (i%2 ? "#5e9e38" : "#6aad43");
-    rr(s.x*CS+pad, s.y*CS+pad, CS-pad*2, CS-pad*2, (CS-pad*2)/2.2); ctx.fill();
-    if(i < snake.length-1){ const n = snake[i+1];
-      if(Math.abs(n.x-s.x)+Math.abs(n.y-s.y)===1){ const mx = (s.x+n.x)/2*CS, my = (s.y+n.y)/2*CS, p2 = pad+1;
-        ctx.fillRect(mx+p2, my+p2, CS-p2*2, CS-p2*2); } }
-  }
+  // wagons back to front, then the engine
+  for(let i=snake.length-1;i>=1;i--){ const s = snake[i]; drawWagon((s.x+.5)*CS, (s.y+.5)*CS, i); }
   if(snake.length){
-    const h = snake[0], v = DIRS[dir], cx = (h.x+.5)*CS, cy = (h.y+.5)*CS, px = -v[1], py = v[0];
-    for(const sgn of [-1,1]){ const ex = cx + v[0]*3 + px*5*sgn, ey = cy + v[1]*3 + py*5*sgn;
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ex, ey, 3.6, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = "#10375e"; ctx.beginPath(); ctx.arc(ex+v[0]*1.3, ey+v[1]*1.3, 1.9, 0, Math.PI*2); ctx.fill(); }
+    const h = snake[0], v = DIRS[dir];
+    if(v[0] !== 0) facing = v[0];
+    const cx = (h.x+.5)*CS, cy = (h.y+.5)*CS;
+    if(state === "play" && now - lastPuff > 180){ lastPuff = now; smoke.push({x: cx + 7*facing, y: cy-12, r: 2.5, life: 1}); }
+    for(const p of smoke){ ctx.globalAlpha = Math.max(0, p.life*.7); ctx.fillStyle = "#b8c4cf"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    drawLoco(cx, cy, facing);
   }
   for(const p of parts){ ctx.globalAlpha = Math.max(0,p.life); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
   ctx.globalAlpha = 1;
-  ctx.font = "24px 'Bebas Neue', Impact, sans-serif"; ctx.textAlign = "center";
+  ctx.font = "26px 'Bebas Neue', Impact, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   for(const p of pops){ const y = (p.y+.5)*CS - (1-p.life)*30; ctx.globalAlpha = Math.max(0,Math.min(1,p.life));
-    ctx.lineWidth = 4; ctx.strokeStyle = "#0a2742"; ctx.strokeText(p.t, (p.x+.5)*CS, y); ctx.fillStyle = "#fff"; ctx.fillText(p.t, (p.x+.5)*CS, y); }
+    ctx.lineWidth = 4; ctx.strokeStyle = "#5c0814"; ctx.strokeText(p.t, (p.x+.5)*CS, y); ctx.fillStyle = "#fff"; ctx.fillText(p.t, (p.x+.5)*CS, y); }
   ctx.globalAlpha = 1;
   ctx.restore();
 }
@@ -271,7 +325,7 @@ function endGame(){
   state = "over";
   const dur = Math.round((performance.now()-startedAt)/1000);
   setText("finalScore", score);
-  setText("finalCans", `Cans collected: ${cans} · Snake length: ${snake.length}`);
+  setText("finalCans", `Cans collected: ${cans} · Wagons: ${snake.length-1}`);
   if(score > myBest){ myBest = score; try{ localStorage.setItem("cs_best", myBest) }catch(e){} setText("best", myBest); }
   overOv.hidden = false;
   saveScore({game:GAME, name:playerName, score, cans, dur});
@@ -337,7 +391,7 @@ setInterval(()=>{ if(state !== "play") loadBoard().catch(()=>{}); }, 20000);
 })();
 
 // demo snake behind the welcome screen
-snake = [{x:9,y:10},{x:8,y:10},{x:7,y:10},{x:6,y:10},{x:5,y:10}]; can = {x:13,y:10};
+snake = [{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:7,y:9},{x:6,y:9}]; can = {x:14,y:9};
 resize(); requestAnimationFrame(loop);
 window.__cs = { turn, get state(){return state}, get score(){return score}, get snake(){return snake}, get can(){return can} };
 </script>
